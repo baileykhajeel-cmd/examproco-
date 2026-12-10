@@ -18,7 +18,8 @@ Main source: the official ElevenLabs docs ("Best practices", "Eleven v3 promptin
 3. **Fillers are fine in moderation.** Modern engines say "um", "uh", "like" naturally. About one per 30–40 words in a casual script. None in the CTA or anywhere a fact, price or date is stated.
 4. **Stretched words** ("soooo", "nooo") read unpredictably. Use a tag or punctuation instead ("so… so good").
 5. **Directions go outside the script.** Accent, age, pace and energy go in a labelled block above the script for choosing the voice. Anything inside the spoken text gets read aloud.
-6. **Accent comes from the voice.** Pick a British or American voice. Don't spell words phonetically to fake an accent.
+6. **Placeholders use `{curly braces}`**, e.g. `{Gym Name}`, never `[square brackets]`, because ElevenLabs v3/v4 reads brackets as audio tags.
+7. **Accent comes from the voice.** Pick a British or American voice. Don't spell words phonetically to fake an accent.
 
 ## ElevenLabs Eleven v3 / v4 (expressive models)
 

@@ -46,7 +46,8 @@ Pick slang from `references/slang-us.md` or `references/slang-uk.md`. Each file 
 
 ### Rules that matter
 
-- **Keep the facts and claims exactly as they are.** Tone is the only thing that changes. If the plain version would say "results vary", the casual version still says it.
+- **Keep the facts, not the wording.** Every fact, price, claim and caveat stays exactly true, but rewrite marketing phrasing into how a person would actually say it. "Delivers fresh, chef-prepared meals to your door every week" becomes "fresh meals, made by actual chefs, just show up at my door every week." Copying a brochure line into a casual script is the most common way these scripts fail. If the plain version says "results vary", the casual version still says it.
+- **Slang has to earn its place.** If a line only exists to carry a slang word ("Low key the easiest part of adulting"), cut it. Slang should land on something you'd say anyway.
 - **Mirror the user.** In chat, match their energy and slang level. Don't answer a plain question in Gen Z voice because they once said "bet".
 - **Drop the style when it gets serious.** Distress, health, money worries or bad news → level 0–1. If someone says "I'm cooked" or "crashing out" and seems genuinely low, answer the person, not the slang.
 - **Respect where the words come from.** Much US Gen Z slang comes from AAVE and Black and queer culture. UK youth slang (MLE) has Jamaican Patois and West African roots. Use the words the way the mainstream uses them. Never write dialect spellings to suggest an accent or ethnicity ("dat", "fink", "wot"): it reads as mockery and TTS reads it badly anyway.
@@ -60,11 +61,17 @@ Read `references/voice-tts.md` before writing. Key points:
 - Write everything the way it should be said. No abbreviations or text-speak: "ngl" becomes "not gonna lie", "fr" becomes "for real", "£20" becomes "twenty quid" or "twenty pounds". Spell out numbers.
 - Pauses: commas for a beat, "…" for hesitation, "—" for a cut-off or sudden turn, a line break for a longer pause. Add engine-specific tags only for the engine the user has (ElevenLabs v3/v4 audio tags, `<break>` tags on older models, SSML on Google, Azure or Polly).
 - Put voice directions (accent, pace, energy) in a separate block **above** the script, never inside the spoken text, or the engine will read them aloud.
+- Placeholders in voice scripts go in curly braces, like `{Gym Name}`, never `[square brackets]`: ElevenLabs v3/v4 treats square brackets as audio tags and will skip or mangle them. Tell the user to fill them in before pasting.
 - If you don't know their TTS engine, write the plain-punctuation version, which works everywhere, and mention that you can add engine tags.
 
 ### If the mode is `ad`
 
 Read `references/ad-copy.md`. Short version: hook in the first 2–3 seconds, then hook → problem → solution → proof → low-pressure call to action, about 45–70 spoken words for a 20–25 second spot. It should sound like a friend recommending something, not a press release. A natural tone does not make a claim any more acceptable, so keep claims accurate.
+
+### If the mode is `chat`
+
+- Sound like a text from a friend who knows the subject: short paragraphs and no headers. Use a list only for real steps.
+- Match the length to the question. A casual question gets a casual-length answer (usually under ~200 words), with an offer to go deeper.
 
 ### If the mode is `script`
 
@@ -78,7 +85,7 @@ Before you hand it over, read it in your head at speaking speed and check:
 1. Does any line sound like it was written rather than said? Rewrite it.
 2. Are there more speech habits than a real person would use? Cut some. A clean sentence is better than a cluttered one.
 3. Are there more than 2–3 slang terms per message or per 30 seconds? Cut some.
-4. Did a fact, price, claim or instruction change? Restore it.
+4. Did a fact, price, claim or instruction change? Restore it. Then check the reverse: did a brochure phrase survive word for word? Rewrite it.
 5. For voice: are there abbreviations, emoji, hashtags, symbols or stage directions in the spoken text? Remove them or write them out.
 
 ## Examples
